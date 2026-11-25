@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-11-01T17:32:29.258119",
+  "generated_at": "2026-11-25T20:49:18.379068",
   "countries": [
     {
       "country": "UA",
@@ -9,7 +9,7 @@
         "uk": "Україна"
       },
       "currency": "UAH",
-      "last_updated_at": "2026-11-01T17:02:22.678544",
+      "last_updated_at": "2026-11-25T20:20:29.382432",
       "path": "ua/tariffs_ua.json",
       "enabled": true,
       "min_app_version": ""
@@ -21,7 +21,7 @@
         "uk": "Вірменія"
       },
       "currency": "AMD",
-      "last_updated_at": "2026-11-01T17:03:26.687621",
+      "last_updated_at": "2026-11-25T20:21:43.462336",
       "path": "am/tariffs_am.json",
       "enabled": true,
       "min_app_version": ""
@@ -33,7 +33,7 @@
         "uk": "Азербайджан"
       },
       "currency": "AZN",
-      "last_updated_at": "2026-11-01T17:04:58.952489",
+      "last_updated_at": "2026-11-25T20:23:25.432171",
       "path": "az/tariffs_az.json",
       "enabled": true,
       "min_app_version": ""
@@ -45,7 +45,7 @@
         "uk": "Молдова"
       },
       "currency": "MDL",
-      "last_updated_at": "2026-11-01T17:08:53.892972",
+      "last_updated_at": "2026-11-25T20:25:07.600242",
       "path": "md/tariffs_md.json",
       "enabled": true,
       "min_app_version": ""
@@ -57,7 +57,7 @@
         "uk": "Узбекистан"
       },
       "currency": "UZS",
-      "last_updated_at": "2026-11-01T17:09:37.529723",
+      "last_updated_at": "2026-11-25T20:25:47.284473",
       "path": "uz/tariffs_uz.json",
       "enabled": true,
       "min_app_version": ""
@@ -69,7 +69,7 @@
         "uk": "Казахстан"
       },
       "currency": "KZT",
-      "last_updated_at": "2026-11-01T17:11:32.305296",
+      "last_updated_at": "2026-11-25T20:28:32.361427",
       "path": "kz/tariffs_kz.json",
       "enabled": true,
       "min_app_version": ""
@@ -81,7 +81,7 @@
         "uk": "Білорусь"
       },
       "currency": "BYN",
-      "last_updated_at": "2026-11-01T17:18:40.125753",
+      "last_updated_at": "2026-11-25T20:35:52.965993",
       "path": "by/tariffs_by.json",
       "enabled": true,
       "min_app_version": ""
@@ -93,7 +93,7 @@
         "uk": "Грузія"
       },
       "currency": "GEL",
-      "last_updated_at": "2026-11-01T17:20:17.425516",
+      "last_updated_at": "2026-11-25T20:37:38.138371",
       "path": "ge/tariffs_ge.json",
       "enabled": true,
       "min_app_version": ""
@@ -105,7 +105,7 @@
         "uk": "Киргизстан"
       },
       "currency": "KGS",
-      "last_updated_at": "2026-11-01T17:21:15.155814",
+      "last_updated_at": "2026-11-25T20:38:51.464891",
       "path": "kg/tariffs_kg.json",
       "enabled": true,
       "min_app_version": ""
@@ -117,7 +117,7 @@
         "uk": "Таджикистан"
       },
       "currency": "TJS",
-      "last_updated_at": "2026-11-01T17:21:45.039724",
+      "last_updated_at": "2026-11-25T20:39:23.066258",
       "path": "tj/tariffs_tj.json",
       "enabled": true,
       "min_app_version": ""
@@ -129,7 +129,7 @@
         "uk": "Росія"
       },
       "currency": "RUB",
-      "last_updated_at": "2026-11-01T17:32:29.251236",
+      "last_updated_at": "2026-11-25T20:49:18.369289",
       "path": "ru/tariffs_ru.json",
       "enabled": true,
       "min_app_version": ""

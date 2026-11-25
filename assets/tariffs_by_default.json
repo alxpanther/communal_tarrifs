@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated_at": "2026-11-01T17:18:40.125753",
+  "last_updated_at": "2026-11-25T20:35:52.965993",
   "country": "BY",
   "country_names": {
     "ru": "Беларусь",
@@ -12,7 +12,7 @@
     "base_rate": 0.3037,
     "unit": "kWh",
     "effective_date": "2026-03-01",
-    "update_date": "2026-11-01",
+    "update_date": "2026-11-25",
     "decree_info": "Постановление Совета Министров Республики Беларусь от 25 февраля 2026 г. № 93",
     "zones": {
       "two_zone": {
@@ -29,21 +29,21 @@
         }
       },
       "three_zone": {
-        "description": "Трехзонный тариф (не применяется, ставка одна)",
+        "description": "Трехзонный тариф (Пик/Полупик/Ночь)",
         "peak": {
-          "hours": "",
-          "coefficient": 1.0,
-          "rate": 0.3037
+          "hours": "17:00 - 23:00",
+          "coefficient": 1.8001,
+          "rate": 0.5467
         },
         "half_peak": {
           "hours": "",
-          "coefficient": 1.0,
-          "rate": 0.3037
+          "coefficient": 0.7,
+          "rate": 0.2126
         },
         "night": {
-          "hours": "",
-          "coefficient": 1.0,
-          "rate": 0.3037
+          "hours": "23:00 - 06:00",
+          "coefficient": 0.5999,
+          "rate": 0.1822
         }
       }
     },
@@ -88,6 +88,39 @@
             "season_from": null,
             "season_to": null,
             "rate": 0.6074
+          },
+          {
+            "meter": "three_zone",
+            "zone": "peak",
+            "hours": "17:00 - 23:00",
+            "tier": null,
+            "above_kwh": null,
+            "up_to_kwh": null,
+            "season_from": null,
+            "season_to": null,
+            "rate": 0.5467
+          },
+          {
+            "meter": "three_zone",
+            "zone": "half_peak",
+            "hours": "",
+            "tier": null,
+            "above_kwh": null,
+            "up_to_kwh": null,
+            "season_from": null,
+            "season_to": null,
+            "rate": 0.2126
+          },
+          {
+            "meter": "three_zone",
+            "zone": "night",
+            "hours": "23:00 - 06:00",
+            "tier": null,
+            "above_kwh": null,
+            "up_to_kwh": null,
+            "season_from": null,
+            "season_to": null,
+            "rate": 0.1822
           }
         ]
       },
@@ -272,7 +305,7 @@
   },
   "water": {
     "source_url": "",
-    "update_date": "2026-11-01",
+    "update_date": "2026-11-25",
     "cities": [
       {
         "city_code": "minsk",
@@ -344,7 +377,7 @@
   },
   "hot_water": {
     "source_url": "https://www.belenergo.by/content/klientam-fizicheskim-litsam-i-predprinimatelyam/tarify/",
-    "update_date": "2026-11-01",
+    "update_date": "2026-11-25",
     "cities": [
       {
         "city_code": "minsk",
@@ -404,7 +437,7 @@
   },
   "heating": {
     "source_url": "https://www.belenergo.by/content/klientam-fizicheskim-litsam-i-predprinimatelyam/tarify/",
-    "update_date": "2026-11-01",
+    "update_date": "2026-11-25",
     "cities": [
       {
         "city_code": "minsk",
@@ -944,7 +977,7 @@
   },
   "grid_export": {
     "source_url": "",
-    "update_date": "2026-11-01",
+    "update_date": "2026-11-25",
     "scheme": "",
     "unit": "kWh",
     "decree_info": "",

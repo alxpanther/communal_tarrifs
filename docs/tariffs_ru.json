@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated_at": "2026-11-01T17:32:29.251236",
+  "last_updated_at": "2026-11-25T20:49:18.369289",
   "country": "RU",
   "country_names": {
     "ru": "Россия",
@@ -12,7 +12,7 @@
     "base_rate": 8.9,
     "unit": "kWh",
     "effective_date": "2026-10-01",
-    "update_date": "2026-11-01",
+    "update_date": "2026-11-25",
     "decree_info": "Тарифы распределены по зонам действующим с определенного часа",
     "zones": {
       "two_zone": {
@@ -204,7 +204,7 @@
   },
   "electricity_cities": {
     "source_url": "",
-    "update_date": "2026-11-01",
+    "update_date": "2026-11-25",
     "cities": [
       {
         "city_code": "novosibirsk",
@@ -3000,7 +3000,7 @@
   },
   "water": {
     "source_url": "",
-    "update_date": "2026-11-01",
+    "update_date": "2026-11-25",
     "cities": [
       {
         "city_code": "novosibirsk",
@@ -3083,7 +3083,7 @@
   },
   "hot_water": {
     "source_url": "",
-    "update_date": "2026-11-01",
+    "update_date": "2026-11-25",
     "cities": [
       {
         "city_code": "yekaterinburg_tplus",
@@ -3146,7 +3146,7 @@
   },
   "heating": {
     "source_url": "",
-    "update_date": "2026-11-01",
+    "update_date": "2026-11-25",
     "cities": [
       {
         "city_code": "novosibirsk",
@@ -3262,7 +3262,7 @@
   },
   "gas": {
     "source_url": "https://www.astrg.ru/",
-    "update_date": "2026-10-01",
+    "update_date": "2026-11-25",
     "cities": [
       {
         "city_code": "astrakhan",
@@ -3330,7 +3330,7 @@
   },
   "grid_export": {
     "source_url": "",
-    "update_date": "2026-11-01",
+    "update_date": "2026-11-25",
     "scheme": "",
     "unit": "kWh",
     "decree_info": "",

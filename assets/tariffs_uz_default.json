@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated_at": "2026-11-01T17:09:37.529723",
+  "last_updated_at": "2026-11-25T20:25:47.284473",
   "country": "UZ",
   "country_names": {
     "ru": "Узбекистан",
@@ -12,7 +12,7 @@
     "base_rate": 650.0,
     "unit": "kWh",
     "effective_date": "2026-06-01",
-    "update_date": "2026-11-01",
+    "update_date": "2026-11-25",
     "decree_info": "Тарифы АО «Региональные электрические сети» для бытовых потребителей с 1 июня 2026 года",
     "zones": {
       "two_zone": {
@@ -133,7 +133,7 @@
   },
   "water": {
     "source_url": "https://api.uzsuv.uz/api/v1/r/service/tariff/",
-    "update_date": "2026-11-01",
+    "update_date": "2026-11-25",
     "cities": [
       {
         "city_code": "tashkent",
@@ -195,11 +195,11 @@
         "city_name": "Андижан",
         "supplier": "АО \"Андижон сув таъминоти\"",
         "unit": "m3",
-        "water_supply": 1848.0,
-        "sewage": 1848.0,
-        "total_rate": 3696.0,
-        "effective_date": "2025-06-01",
-        "decree_info": "Тариф АО \"Андижон сув таъминоти\" для населения с 2025-06-01"
+        "water_supply": 2800.0,
+        "sewage": 2800.0,
+        "total_rate": 5600.0,
+        "effective_date": "2026-11-01",
+        "decree_info": "Тариф АО \"Андижон сув таъминоти\" для населения с 2026-11-01"
       }
     ]
   },
@@ -232,7 +232,7 @@
   },
   "grid_export": {
     "source_url": "https://lex.uz/ru/docs/6385720",
-    "update_date": "2026-11-01",
+    "update_date": "2026-11-25",
     "scheme": "monthly_surplus",
     "unit": "kWh",
     "decree_info": "Постановление Президента Республики Узбекистан от 16.02.2023 № ПП-57",

@@ -38,7 +38,7 @@ published JSON is the only place to look them up.
   Moscow's hot water and heating are read from MOEK's tariff page, which links the current
   "Тарифное меню ПАО «МОЭК»" first: a table with five cells per year (two dates without VAT, the
   decree, two dates for households with VAT), which the hints spell out cell by cell because both
-  models took the column without VAT. Hot water is read by `qwen3-max`: `qwen-plus` kept returning the
+  models took the column without VAT. Hot water is read by `qwen3.8-max` (`qwen3-max` until the provider removed it in autumn 2026): `qwen-plus` kept returning the
   price without VAT for October, which no check can catch, as it is a real and plausible number.
   Moscow's water came from the GARANT reference page "Prices, rates and tariffs for housing and
   utility services in Moscow" until October 2026, when GARANT cut the page down to a list of old

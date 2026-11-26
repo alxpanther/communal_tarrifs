@@ -20,7 +20,8 @@
     },
     "heating": {
       "max_rate_gcal": 10000.0,
-      "max_rate_gcal_hour": 1000000.0
+      "max_rate_gcal_hour": 1000000.0,
+      "max_change_ratio": 0.7
     },
     "electricity": {
       "max_rate": 20.0
@@ -156,7 +157,7 @@
         "water": {
           "supplier": "SA \"Apă-Canal Orhei\"",
           "urls": [
-            "http://racorhei.md/index.php/megamai-multe/tarife/advanced-layout-manager"
+            "https://racorhei.md/tarife/tarife-serviciul-public/"
           ],
           "hint": "нужна таблица «TARIFUL PENTRU SERVICIUL PUBLIC DE ALIMENTARE CU APĂ POTABILĂ ȘI CANALIZARE PE CATEGORII DE CONSUMATORI», строка «P/u consumatorii casnice»: колонка «PREȚ APA» → water_supply, колонка «PREȚ CANAL» → sewage. Колонку «PREȚ CUMULAT» не бери, total_rate посчитает код. Тарифы «nu include TVA» — это конечная цена: коммунальные услуги для жилья в Молдове освобождены от НДС. Не подходят: строка «P/u consumatorii noncasnice», «producerea și transportarea apei în vederea redistribuirii», «Serviciul public de epurare a apelor uzate», тарифы для сёл Piatra и Pelivan и вторая таблица с компенсациями городского совета. Дату начала действия и основание возьми из фразы об утверждении тарифов ANRE («aprobat de catre ANRE la data de ...»)",
           "supplier_aka": [

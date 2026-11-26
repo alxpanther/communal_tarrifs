@@ -29,7 +29,8 @@ no tax is added anywhere in the pipeline.
   (23–07) prices are all read from the same row. Bălți is supplied by FEE Nord at its own prices,
   so it is published in `electricity_cities` from the same table.
 - **Heating** comes from the same kind of ANRE table, one row per licence holder: Termoelectrica for
-  Chișinău, CET-Nord for Bălți, both per gigacalorie.
+  Chișinău, CET-Nord for Bălți, both per gigacalorie. Heating has its own `max_change_ratio` of 0.7:
+  from October 2026 ANRE raised Termoelectrica from 2020 to 3277 lei, a real 62%.
 - **Water and sewage** come from each utility's own page, not from ANRE's consolidated water table:
   that table prints the figures of every operator in the country but neither the date they took
   effect nor the decision behind them, and the schema needs both. Bălți charges water and sewerage as

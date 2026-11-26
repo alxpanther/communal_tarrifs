@@ -374,6 +374,11 @@ Cloud Model Studio (Russia, Belarus, Kazakhstan, Armenia and Uzbekistan, today),
 | `timeout_seconds` | Per call. A large decree takes minutes to read, far longer than fetching a page. |
 | `extra_params` | Put into the request as is — e.g. `enable_thinking: false` for Qwen, which keeps reasoning tokens off the bill. |
 
+PyMuPDF is pinned below 2.0 in `requirements.txt`. Version 2.x, installed on GitHub while 1.x stayed
+on the developer's machine, wrote "3 800,68" out of a PDF text layer as "380068 ,", and dots drifted
+the same way: heat tariffs came back a hundred times too high and tariffs of Saint Petersburg started
+on the date of the decree. Before lifting the pin, compare the text of a PDF with a tariff table.
+
 A source may override `model`, `json_mode` and `extra_params` of `settings.llm` next to its URLs.
 The country's settings are chosen for the price of reading every city; a source too dense for them
 gets a stronger setup of its own rather than moving the whole country to the expensive one.

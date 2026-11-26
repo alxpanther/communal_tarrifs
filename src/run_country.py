@@ -15,6 +15,7 @@ CI job go red.
 """
 
 import argparse
+import html
 import importlib
 import logging
 import os
@@ -70,7 +71,7 @@ def main(argv=None) -> int:
         registry = load_countries()
         selected = select_countries(registry, args.countries)
     except Exception as e:
-        message = f"💥 <b>Фатальная ошибка конфигурации стран:</b>\n<code>{e}</code>"
+        message = f"💥 <b>Фатальная ошибка конфигурации стран:</b>\n<code>{html.escape(str(e))}</code>"
         logger.critical(message)
         notifier.send_message(message, parse_mode="HTML")
         return 1
@@ -85,7 +86,7 @@ def main(argv=None) -> int:
             failed.append(country.code)
             logger.error(f"{country.code} pipeline failed: {e}", exc_info=True)
             notifier.send_message(
-                f"💥 <b>Сбой генерации тарифов {country.code}:</b>\n<code>{e}</code>\n"
+                f"💥 <b>Сбой генерации тарифов {country.code}:</b>\n<code>{html.escape(str(e))}</code>\n"
                 f"Ранее опубликованный файл оставлен без изменений.",
                 parse_mode="HTML"
             )
@@ -97,7 +98,7 @@ def main(argv=None) -> int:
             failed.append("index")
             logger.error(f"Index build failed: {e}", exc_info=True)
             notifier.send_message(
-                f"💥 <b>Не удалось собрать tariffs_index.json:</b>\n<code>{e}</code>",
+                f"💥 <b>Не удалось собрать tariffs_index.json:</b>\n<code>{html.escape(str(e))}</code>",
                 parse_mode="HTML"
             )
 

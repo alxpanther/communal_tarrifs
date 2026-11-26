@@ -13,6 +13,7 @@ The file is always written; it is never emptied by a failure. Nothing in this mo
 a country, a URL, a supplier or a price — all of that lives in config.
 """
 
+import html
 import json
 import logging
 import os
@@ -498,7 +499,8 @@ def _report(country: Country, refreshed: dict, changes: dict, failures: dict, no
             for reason in reasons:
                 if shown >= 20:
                     break
-                lines.append(f"• <code>{block}: {reason}</code>")
+                # A reason quotes exceptions, whose "<...>" Telegram would reject as an HTML tag.
+                lines.append(f"• <code>{block}: {html.escape(reason, quote=False)}</code>")
                 shown += 1
         if total_failures > shown:
             lines.append(f"… и ещё {total_failures - shown}")

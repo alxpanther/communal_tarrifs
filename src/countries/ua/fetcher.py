@@ -180,7 +180,7 @@ def call_gemini_extract(text_content: str, prompt_instruction: str, model_name: 
         return parse_json_from_llm(response.text)
 
     except Exception as e:
-        err_msg = f"❌ <b>Ошибка вызова Gemini API (Модель: <code>{model_name}</code>):</b>\n<code>{str(e)}</code>"
+        err_msg = f"❌ <b>Ошибка вызова Gemini API (Модель: <code>{model_name}</code>):</b>\n<code>{html_module.escape(str(e))}</code>"
         logger.error(err_msg)
         notifier.send_message(err_msg, parse_mode="HTML")
         return {}
@@ -212,7 +212,7 @@ def call_gemini_search(search_query: str, prompt_instruction: str, model_name: s
         return parse_json_from_llm(response.text)
 
     except Exception as e:
-        err_msg = f"❌ <b>Ошибка Gemini Search Grounding (Модель: <code>{model_name}</code>):</b>\n<code>{str(e)}</code>"
+        err_msg = f"❌ <b>Ошибка Gemini Search Grounding (Модель: <code>{model_name}</code>):</b>\n<code>{html_module.escape(str(e))}</code>"
         logger.error(err_msg)
         notifier.send_message(err_msg, parse_mode="HTML")
         return {}
@@ -661,7 +661,7 @@ def extract_water_tariffs(water_html: str, model_name: str, notifier: TelegramNo
         if len(errors) > 15:
             details += f"\n… и ещё {len(errors) - 15}"
         notifier.send_message(
-            f"⚠️ <b>Тарифы на воду не обновлены — не пройдена валидация ({len(errors)}):</b>\n<code>{details}</code>",
+            f"⚠️ <b>Тарифы на воду не обновлены — не пройдена валидация ({len(errors)}):</b>\n<code>{html_module.escape(details)}</code>",
             parse_mode="HTML"
         )
         return None
@@ -799,7 +799,7 @@ def reject_block(kind: str, errors: list, notifier: TelegramNotifier):
     if len(errors) > 15:
         details += f"\n… и ещё {len(errors) - 15}"
     notifier.send_message(
-        f"⚠️ <b>Тарифы «{kind}» не обновлены — не пройдена валидация ({len(errors)}):</b>\n<code>{details}</code>",
+        f"⚠️ <b>Тарифы «{kind}» не обновлены — не пройдена валидация ({len(errors)}):</b>\n<code>{html_module.escape(details)}</code>",
         parse_mode="HTML"
     )
 
@@ -1222,7 +1222,7 @@ def extract_gas_block(base_data: dict, config: dict, timeout: int, notifier: Tel
         for reason in failures:
             logger.warning(f"gas: {reason}")
         notifier.send_message("⚠️ <b>UA: газ — не обновлено</b>\n"
-                              + "\n".join(f"• <code>{r}</code>" for r in failures[:20]),
+                              + "\n".join(f"• <code>{html_module.escape(r)}</code>" for r in failures[:20]),
                               parse_mode="HTML")
     if not published:
         return block
@@ -1245,7 +1245,7 @@ def extract_electricity(config: dict, previous: dict, notifier: TelegramNotifier
             logger.warning(f"Keeping previous electricity: {reason}")
         if reasons and notifier:
             notifier.send_message("⚠️ <b>UA: электроэнергия не обновлена</b>\n"
-                                  + "\n".join(f"• <code>{r}</code>" for r in reasons),
+                                  + "\n".join(f"• <code>{html_module.escape(r)}</code>" for r in reasons),
                                   parse_mode="HTML")
         return previous
     return electricity.merge(previous, published, unit)
@@ -1258,7 +1258,7 @@ def extract_grid_export(config: dict, previous: dict, notifier: TelegramNotifier
         logger.warning(f"Keeping previous grid_export: {reason}")
     if reasons and notifier:
         notifier.send_message("⚠️ <b>UA: «зелёный» тариф не обновлён</b>\n"
-                              + "\n".join(f"• <code>{r}</code>" for r in reasons),
+                              + "\n".join(f"• <code>{html_module.escape(r)}</code>" for r in reasons),
                               parse_mode="HTML")
     return block
 
@@ -1277,7 +1277,7 @@ def collect_water_city_sources(config: dict, previous_block: dict, notifier: Tel
                                        llm.from_config(config, notifier))
     if result.failures:
         notifier.send_message("⚠️ <b>UA: вода городов с отдельным источником — не обновлено</b>\n"
-                              + "\n".join(f"• <code>{r}</code>" for r in result.failures[:20]),
+                              + "\n".join(f"• <code>{html_module.escape(r)}</code>" for r in result.failures[:20]),
                               parse_mode="HTML")
     by_code = {city.get("city_code"): city for city in result.cities}
     return [by_code[code] for code in result.refreshed]

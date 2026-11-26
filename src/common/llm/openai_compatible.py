@@ -100,11 +100,11 @@ class OpenAICompatibleExtractor(Extractor):
                 timeout=self.timeout,
             )
         except Exception as e:
-            self._report_failure("Ошибка вызова модели", e)
+            self._report_failure("Ошибка вызова модели", e, model)
             return {}
         if response.status_code != 200:
             self._report_failure("Ошибка вызова модели",
-                                 f"HTTP {response.status_code}: {response.text[:300]}")
+                                 f"HTTP {response.status_code}: {response.text[:300]}", model)
             return {}
 
         payload = response.json()

@@ -6,6 +6,7 @@ any API that speaks the OpenAI chat-completions format. The pipeline only ever t
 provider by editing `settings.llm` in its config and nothing else.
 """
 
+import html
 import json
 import logging
 import re
@@ -103,8 +104,10 @@ class Extractor:
         return (f"{self.provider}:{models}: {u['calls']} calls, {u['input_tokens']} tokens in, "
                 f"{u['output_tokens']} tokens out")
 
-    def _report_failure(self, what: str, error):
-        message = f"❌ <b>{what} (<code>{self.name}</code>):</b>\n<code>{error}</code>"
+    def _report_failure(self, what: str, error, model: str = ""):
+        """`model` names the one actually called, when a source or a scan overrides the default."""
+        message = (f"❌ <b>{what} (<code>{self.provider}:{model or self.model}</code>):</b>\n"
+                   f"<code>{html.escape(str(error), quote=False)}</code>")
         logger.error(message)
         if self.notifier:
             self.notifier.send_message(message, parse_mode="HTML")

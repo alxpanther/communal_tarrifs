@@ -106,8 +106,8 @@ block, merged by supplier in `merge_water_cities()`:
   Cherkasy, Uman — is read by the model through the shared per-city pipeline
   (`ai_pipeline.collect_block()`), with the same checks as any other country; it wins over minfin.
   `src/run_city.py ua <city> --block water` tests one, and with `--write` publishes just that
-  city — the only part of Ukraine that can be published alone, since everything else is read
-  from minfin as a whole. The block's `source_url` keeps naming minfin. Such a city is also left
+  city — together with a heating city's own page (below), the only part of Ukraine that can be
+  published alone, since everything else is read from minfin as a whole. The block's `source_url` keeps naming minfin. Such a city is also left
   out of the "suppliers gone from the source" alert: it is refreshed from its own page whether
   minfin lists it or not.
 * **What was published.** A utility minfin stops listing keeps its last published tariff instead of
@@ -131,8 +131,14 @@ by its "умовно-змінна" and "умовно-постійна" rows — 
 apply sanity limits (`MAX_HOT_WATER_RATE`, `MAX_HEAT_GCAL_RATE`, `MAX_HEAT_GCAL_HOUR_RATE`). The
 validity date comes from the table caption via `parse_caption_date()`.
 
-Two special cases:
+Three special cases:
 
+* **A heating city with its own page.** minfin's heating table has not moved since 2021, so a city
+  can declare `cities.<code>.sources.heating` in `config/ua/sources.json` — Kryvyi Rih
+  (KPTM "Kryvorizhteplomerezha", read from the city billing operator's page on novakom.com.ua).
+  `collect_city_sources()` reads it through the shared per-city pipeline exactly as for water;
+  that city's minfin row is dropped, and if its page fails it keeps its previous record.
+  `src/run_city.py ua <city> --block heating` tests one, and `--write` publishes just that city.
 * **Kyiv hot water** — `extract_kyiv_hot_water()` reads a separate minfin page declared as
   `reference_sources.hot_water_kyiv`. Only the number is taken from HTML; `supplier`, `city_name`,
   `effective_date` and `decree_info` come from that same config block.
@@ -141,7 +147,7 @@ Two special cases:
 
 The model is only asked for one thing here: the city name of a supplier that is not yet in the
 registry (`CITY_NAME_PROMPT` / `resolve_city_names()`). Once every supplier is registered, these
-blocks run without any model call.
+blocks run without any model call — apart from one call per heating city with its own page.
 
 ### `gas`
 

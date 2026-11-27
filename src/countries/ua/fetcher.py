@@ -976,14 +976,20 @@ def resolve_heat_identity(hot_cities: list, heating_cities: list, model_name: st
 
     return apply(hot_cities), apply(heating_cities)
 
-def extract_heat_blocks(base_data: dict, ref_sources: dict, timeout: int,
+def extract_heat_blocks(base_data: dict, config: dict, timeout: int,
                         model_name: str, notifier: TelegramNotifier) -> dict:
-    """Builds the hot_water and heating blocks, keeping previous values on any failure."""
+    """Builds the hot_water and heating blocks, keeping previous values on any failure.
+
+    A heating city with a source of its own is taken from that source, never from minfin, and
+    keeps its previous record when the source fails.
+    """
+    ref_sources = config["reference_sources"]
     hot_url = ref_sources.get("hot_water")
     heating_url = ref_sources.get("heating")
 
     hot_data = base_data.get("hot_water") or empty_city_block(hot_url)
     heat_data = base_data.get("heating") or empty_city_block(heating_url)
+    published_heating = {"cities": list(heat_data.get("cities", []))}
     hot_cities = heating_cities = None
 
     if hot_url:
@@ -1017,6 +1023,14 @@ def extract_heat_blocks(base_data: dict, ref_sources: dict, timeout: int,
             block["update_date"] = today
         elif url:
             logger.warning(f"Keeping previous {kind} cities: extraction failed or was rejected")
+
+    own_codes = own_source_codes(config, "heating")
+    if own_codes:
+        own_cities, refreshed = collect_city_sources(config, "heating", published_heating, notifier)
+        heat_data["cities"] = [city for city in heat_data.get("cities", [])
+                               if city.get("city_code") not in own_codes] + own_cities
+        if refreshed:
+            heat_data["update_date"] = today
 
     return {"hot_water": hot_data, "heating": heat_data}
 
@@ -1262,25 +1276,38 @@ def extract_grid_export(config: dict, previous: dict, notifier: TelegramNotifier
                               parse_mode="HTML")
     return block
 
-def collect_water_city_sources(config: dict, previous_block: dict, notifier: TelegramNotifier) -> list:
-    """Water of the cities config gives a source of their own (`cities.<code>.sources.water`).
+# How a city-source failure report names the service.
+OWN_SOURCE_LABELS = {"water": "вода", "heating": "отопление"}
 
-    Since 2026 water tariffs are set by local authorities, and minfin lists only the utilities
-    whose new tariff it has picked up; Kyiv's is on Kyivvodokanal's own page. Those pages are read
-    by the model through the shared per-city pipeline, exactly as another country's would be.
-    Returns the refreshed city records; a city that fails keeps what was published.
+def own_source_codes(config: dict, block: str) -> set:
+    """The cities config gives a source of their own for one service (`cities.<code>.sources.<block>`)."""
+    return {code for code, city in (config.get("cities") or {}).items()
+            if block in (city.get("sources") or {})}
+
+def collect_city_sources(config: dict, block: str, previous_block: dict,
+                         notifier: TelegramNotifier) -> tuple:
+    """One service of the cities config gives a source of their own.
+
+    minfin lags behind local tariffs: since 2026 water is set by local authorities and only part of
+    the utilities have reappeared there, and its heating table has not moved since 2021. A city's
+    own page (Kyivvodokanal, the Kryvyi Rih billing operator) is read by the model through the
+    shared per-city pipeline, exactly as another country's would be.
+
+    Returns (records, refreshed): a record for every such city — refreshed from its source, or
+    the one published before when the source failed — and how many were refreshed.
     """
-    if not any("water" in (city.get("sources") or {}) for city in (config.get("cities") or {}).values()):
-        return []
+    codes = own_source_codes(config, block)
+    if not codes:
+        return [], 0
     country = load_country(COUNTRY_CODE)
-    result = ai_pipeline.collect_block(country, config, "water", previous_block,
+    result = ai_pipeline.collect_block(country, config, block, previous_block,
                                        llm.from_config(config, notifier))
     if result.failures:
-        notifier.send_message("⚠️ <b>UA: вода городов с отдельным источником — не обновлено</b>\n"
+        notifier.send_message(f"⚠️ <b>UA: {OWN_SOURCE_LABELS.get(block, block)} городов с отдельным "
+                              f"источником — не обновлено</b>\n"
                               + "\n".join(f"• <code>{html_module.escape(r)}</code>" for r in result.failures[:20]),
                               parse_mode="HTML")
-    by_code = {city.get("city_code"): city for city in result.cities}
-    return [by_code[code] for code in result.refreshed]
+    return [city for city in result.cities if city.get("city_code") in codes], len(result.refreshed)
 
 def merge_water_cities(previous: list, aggregate: list, own_sources: list) -> list:
     """The water block to publish: previous cities, overwritten by what minfin lists, overwritten
@@ -1317,20 +1344,18 @@ def extract_reference_tariffs(config: dict, model_name: str, notifier: TelegramN
     water_data["source_url"] = water_url
 
     # A city read from its own page is refreshed there whether minfin lists it or not.
-    own_pages = {code for code, city in (config.get("cities") or {}).items()
-                 if "water" in (city.get("sources") or {})}
     water_cities = (extract_water_tariffs(water_html, model_name, notifier,
-                                          retired_codes(config, "water") | own_pages)
+                                          retired_codes(config, "water") | own_source_codes(config, "water"))
                     if water_html else None)
     if not water_cities:
         logger.warning("Keeping previous water cities: extraction failed or was rejected by validation")
-    city_sources = collect_water_city_sources(config, water_data, notifier)
+    city_sources, refreshed = collect_city_sources(config, "water", water_data, notifier)
     water_data["cities"] = merge_water_cities(water_data.get("cities", []), water_cities or [],
                                               city_sources)
-    if water_cities or city_sources:
+    if water_cities or refreshed:
         water_data["update_date"] = datetime.now().strftime("%Y-%m-%d")
 
-    heat_blocks = extract_heat_blocks(base_data, ref_sources, timeout, model_name, notifier)
+    heat_blocks = extract_heat_blocks(base_data, config, timeout, model_name, notifier)
     gas_block = extract_gas_block(base_data, config, timeout, notifier)
     grid_export_block = extract_grid_export(config, base_data.get(GRID_EXPORT), notifier)
 

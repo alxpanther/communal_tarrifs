@@ -3,15 +3,16 @@
     "timeout_seconds": 40,
     "llm": {
       "provider": "openai_compatible",
-      "model": "qwen-plus",
-      "vision_model": "qwen3-vl-plus",
-      "api_key_env": "QWEN_API_KEY",
-      "base_url_env": "QWEN_OPENAI_ENDPOINT",
-      "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "model": "anthropic/claude-haiku-5.5",
+      "vision_model": "anthropic/claude-haiku-5.5",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "base_url": "https://openrouter.ai/api/v1",
       "json_mode": true,
       "timeout_seconds": 300,
       "extra_params": {
-        "enable_thinking": false
+        "reasoning": {
+          "effort": "medium"
+        }
       }
     }
   },

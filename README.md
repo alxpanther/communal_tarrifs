@@ -384,7 +384,7 @@ python src/build_sources_page.py tmp/site   # страница всех исто
 | `sources.<блок>.hint` | Одна фраза модели: какой именно тариф на этой странице нужен. |
 | `sources.hot_water.read_heat_norms` | `true` — спросить у источника ещё и таблицу нормативов подогрева по типам домов; она попадает в файл как `heat_norms`. Ставится только там, где такая таблица есть. |
 | `sources.<блок>.model` | Своя модель для этого источника, если модель страны с ним не справляется. Скан всё равно уходит в `vision_model`. |
-| `sources.<блок>.json_mode` | Переопределить JSON-режим страны. `false` обязателен вместе с рассуждением: с обоими сразу Qwen не отвечает. |
+| `sources.<блок>.json_mode` | Переопределить JSON-режим страны. У Qwen `false` обязателен вместе с рассуждением: с обоими сразу он не отвечает. |
 | `sources.<блок>.extra_params` | Дополнительные параметры запроса только для этого источника — сливаются с `settings.llm.extra_params`. Так московскому отоплению включено рассуждение: `{"enable_thinking": true, "thinking_budget": 8000}`. Рассуждение платное — тот вызов стоил около 8,7 тыс. выходных токенов вместо 0,5 тыс., поэтому только там, где без него никак. |
 
 Ссылки на PDF работают наравне со страницами, включая сканы без текстового слоя — постановления
@@ -401,33 +401,34 @@ python src/build_sources_page.py tmp/site   # страница всех исто
 
 ### Модель и провайдер (`settings.llm`)
 
-Какая модель читает источники, задаётся для каждой страны отдельно. Россия сейчас читается через
-Qwen:
+Какая модель читает источники, задаётся для каждой страны отдельно. Россия, Беларусь, Казахстан,
+Армения и Узбекистан с 27.11.2026 читаются через Claude Haiku 5.5 на OpenRouter (с Qwen ушли, когда
+Alibaba начала брать деньги за все модели; Haiku дешевле и на пробном прогоне России точнее):
 
 ```jsonc
 "settings": {
   "timeout_seconds": 30,                 // таймаут загрузки страниц
   "llm": {
     "provider": "openai_compatible",     // или "gemini"
-    "model": "qwen-plus",
-    "vision_model": "qwen3-vl-plus",     // для сканов и картинок
-    "api_key_env": "QWEN_API_KEY",       // имя переменной с ключом, не сам ключ
-    "base_url_env": "QWEN_OPENAI_ENDPOINT",
-    "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "model": "anthropic/claude-haiku-5.5",
+    "vision_model": "anthropic/claude-haiku-5.5",   // для сканов и картинок — та же модель
+    "api_key_env": "OPENROUTER_API_KEY", // имя переменной с ключом, не сам ключ
+    "base_url": "https://openrouter.ai/api/v1",
     "json_mode": true,
-    "timeout_seconds": 180,              // на один вызов модели
-    "extra_params": { "enable_thinking": false }
+    "timeout_seconds": 300,              // на один вызов модели
+    "extra_params": { "reasoning": { "effort": "medium" } }   // рассуждение платное
   }
 }
 ```
 
-`openai_compatible` — любой API в формате OpenAI: Qwen, OpenRouter, GLM. Такие API не читают PDF,
-поэтому PDF отдаётся им текстом, а скан — картинками страниц в `vision_model`. Адрес API берётся
+`openai_compatible` — любой API в формате OpenAI: OpenRouter, Qwen, GLM. PDF им отдаётся текстом,
+который код вынимает сам, а скан — картинками страниц в `vision_model`. Адрес API берётся
 сначала из переменной `base_url_env`: так адрес конкретного аккаунта не попадает в публичный
 репозиторий. Полное описание полей — в `docs/ru/ARCHITECTURE.md`, раздел 8a.
 
 Каждому провайдеру нужен ключ в секретах GitHub (**Settings → Secrets and variables → Actions**):
-сейчас это `QWEN_API_KEY` и, по желанию, `QWEN_OPENAI_ENDPOINT`.
+сейчас это `OPENROUTER_API_KEY`, а для Gemini — `GEMINI_API_KEY`. Каждый секрет ещё нужно передать
+задаче в `env:` файлов `.github/workflows/fetch_tariffs.yml` и `collect_cities.yml`.
 
 ### Проверка одного города (`src/run_city.py`)
 
@@ -452,7 +453,7 @@ python src/run_city.py am --block electricity --llm-from ru   # проверит
 блок `grid_export` (без города); остальное — всей страной через Fetch and Update Tariffs.
 
 `--llm-from <код>` берёт на этот прогон модель другой страны — например, чтобы отлаживать источник
-на Qwen, не переводя саму страну с Gemini.
+на Haiku, не переводя саму страну с Gemini.
 
 Если город отклонён, в выводе будет и сырой ответ модели — по нему видно, какую колонку или строку она
 взяла, без повторного платного прогона.

@@ -3,15 +3,16 @@
     "timeout_seconds": 40,
     "llm": {
       "provider": "openai_compatible",
-      "model": "qwen-plus",
-      "vision_model": "qwen3-vl-plus",
-      "api_key_env": "QWEN_API_KEY",
-      "base_url_env": "QWEN_OPENAI_ENDPOINT",
-      "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "model": "anthropic/claude-haiku-5.5",
+      "vision_model": "anthropic/claude-haiku-5.5",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "base_url": "https://openrouter.ai/api/v1",
       "json_mode": true,
       "timeout_seconds": 300,
       "extra_params": {
-        "enable_thinking": false
+        "reasoning": {
+          "effort": "medium"
+        }
       }
     }
   },
@@ -70,7 +71,7 @@
             "https://api.uzsuv.uz/api/v1/r/service/tariff/"
           ],
           "vat_percent": 12,
-          "hint": "источник — JSON со списком тарифов всех региональных предприятий «Ўзсувтаъминот»; название предприятия может быть напечатано латиницей. Нужны ровно две записи с organization_name \"Toshkent shahar suv taʼminoti\" AJ (оно же «АO \"Тошкент шаҳар сув таъминоти\"»): запись с \"type\": 2 (type_name «Ichimlik suv», питьевая вода) → water_supply и запись с \"type\": 1 (type_name «Oqova suv», канализация) → sewage. Значение — поле population этой же записи (тариф для населения, сум за м³), переписанное без изменений; дата начала действия — поле effective_date. В каждой записи три тарифа подряд — \"population\", \"budget\" (бюджетные организации) и \"other\" (прочие потребители); нужно число сразу после ключа \"population\", даже когда budget и other совпадают между собой. Записи других предприятий не подходят. total_rate не возвращай, его посчитает код. Числа в этом списке без НДС — верни их как есть, НДС 12% прибавит код. Реквизиты — «Тариф АO \"Тошкент шаҳар сув таъминоти\" для населения с <effective_date>»",
+          "hint": "источник — JSON со списком тарифов всех региональных предприятий «Ўзсувтаъминот»; название предприятия может быть напечатано латиницей. Нужны ровно две записи с organization_name \"Toshkent shahar suv taʼminoti\" AJ (оно же «АO \"Тошкент шаҳар сув таъминоти\"»): запись с \"type\": 2 (type_name «Ichimlik suv», питьевая вода) → water_supply и запись с \"type\": 1 (type_name «Oqova suv», канализация) → sewage. Значение — поле population этой же записи (тариф для населения, сум за м³), переписанное без изменений; дата начала действия — поле effective_date. В каждой записи три тарифа подряд — \"population\", \"budget\" (бюджетные организации) и \"other\" (прочие потребители); нужно число сразу после ключа \"population\", даже когда budget и other совпадают между собой. Записи других предприятий не подходят. total_rate не возвращай, его посчитает код. Числа в этом списке без НДС — верни их как есть, НДС 12% прибавит код. Реквизиты — «Тариф АO \"Тошкент шаҳар сув таъминоти\" для населения с <effective_date>»: в JSON реквизитов нет, поэтому decree_info не оставляй пустым, а запиши ровно эту фразу с подставленной датой",
           "supplier_aka": [
             "\"Toshkent shahar suv taʼminoti\" AJ",
             "Тошкент шаҳар сув таъминоти",

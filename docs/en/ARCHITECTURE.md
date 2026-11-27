@@ -367,8 +367,14 @@ to another provider is a config edit.
 | `gemini` | `common/llm/gemini.py` | as bytes, scans included | yes |
 | `openai_compatible` | `common/llm/openai_compatible.py` | the text layer via `common/pdf.py`, tables written out row by row, every cell covered by a merge — across or down — given the text of the cell covering it; a scan is rendered to page images and sent to `vision_model` | no |
 
-`openai_compatible` covers every API speaking the OpenAI chat-completions format: Qwen on Alibaba
-Cloud Model Studio (Russia, Belarus, Kazakhstan, Armenia and Uzbekistan, today), OpenRouter, GLM, a local server.
+`openai_compatible` covers every API speaking the OpenAI chat-completions format: OpenRouter, Qwen on
+Alibaba Cloud Model Studio, GLM, a local server. Russia, Belarus, Kazakhstan, Armenia and Uzbekistan
+are read by Claude Haiku 5.5 through OpenRouter (`anthropic/claude-haiku-5.5`, key
+`OPENROUTER_API_KEY`) since 27.11.2026. They moved from Qwen when Alibaba started charging for every
+model: a dry run of all of Russia cost about $0.07 on Haiku against about $0.22 on `qwen-plus`, and
+Haiku matched what was published everywhere it was read but one city's hot water, and read
+Yekaterinburg's T Plus hot water correctly where Qwen had taken the indicative price limit. Haiku
+reads text and page images alike, so `vision_model` is the same model.
 
 | Field | Meaning |
 |---|---|
@@ -378,7 +384,7 @@ Cloud Model Studio (Russia, Belarus, Kazakhstan, Armenia and Uzbekistan, today),
 | `base_url_env`, `base_url` | The endpoint. The env variable wins, so an account-specific address stays out of this public repository; `base_url` is the fallback. |
 | `json_mode` | Ask for a JSON object. Text requests only. |
 | `timeout_seconds` | Per call. A large decree takes minutes to read, far longer than fetching a page. |
-| `extra_params` | Put into the request as is — e.g. `enable_thinking: false` for Qwen, which keeps reasoning tokens off the bill. |
+| `extra_params` | Put into the request as is — e.g. `reasoning: {"effort": "medium"}` for Haiku on OpenRouter (reasoning is paid output), or `enable_thinking: false` for Qwen. |
 
 PyMuPDF is pinned below 2.0 in `requirements.txt`. Version 2.x, installed on GitHub while 1.x stayed
 on the developer's machine, wrote "3 800,68" out of a PDF text layer as "380068 ,", and dots drifted
@@ -396,7 +402,8 @@ the regulator's decision and the column captions saying which price includes VAT
 text, and read from text the model took the price without VAT. Gemini reads a PDF as a document
 itself, so for it the option changes nothing.
 
-Moscow's tariff menu was the case in point while Moscow was collected: eighteen columns. `qwen3-max`
+Moscow's tariff menu was the case in point while Moscow was collected on Qwen (on Haiku it needs no
+override): eighteen columns. `qwen3-max`
 read its hot water row correctly as it was. Its heat row came back wrong three times — from the text with the default model,
 from the text with `qwen3-max`, from page images with the vision model — and right only with
 reasoning switched on: `extra_params: {"enable_thinking": true, "thinking_budget": 8000}` together

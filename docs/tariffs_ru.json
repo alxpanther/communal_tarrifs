@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated_at": "2026-11-27T14:46:57.904434",
+  "last_updated_at": "2026-12-02T08:52:27.989055",
   "country": "RU",
   "country_names": {
     "ru": "Россия",
@@ -12,7 +12,7 @@
     "base_rate": 8.9,
     "unit": "kWh",
     "effective_date": "2026-10-01",
-    "update_date": "2026-11-25",
+    "update_date": "2026-12-02",
     "decree_info": "Тарифы распределены по зонам действующим с определенного часа",
     "zones": {
       "two_zone": {
@@ -199,12 +199,88 @@
             "rate": 4.61
           }
         ]
+      },
+      {
+        "plan_code": "rural",
+        "name": "Сельское население",
+        "is_default": false,
+        "tier_basis": null,
+        "tiers_per_resident": null,
+        "monthly_charge": null,
+        "rates": [
+          {
+            "meter": "single",
+            "zone": "all",
+            "hours": "",
+            "tier": null,
+            "above_kwh": null,
+            "up_to_kwh": null,
+            "season_from": null,
+            "season_to": null,
+            "rate": 8.28
+          },
+          {
+            "meter": "two_zone",
+            "zone": "day",
+            "hours": "",
+            "tier": null,
+            "above_kwh": null,
+            "up_to_kwh": null,
+            "season_from": null,
+            "season_to": null,
+            "rate": 9.9
+          },
+          {
+            "meter": "two_zone",
+            "zone": "night",
+            "hours": "23:00 - 07:00",
+            "tier": null,
+            "above_kwh": null,
+            "up_to_kwh": null,
+            "season_from": null,
+            "season_to": null,
+            "rate": 4.51
+          },
+          {
+            "meter": "three_zone",
+            "zone": "peak",
+            "hours": "07:00 - 10:00, 17:00 - 21:00",
+            "tier": null,
+            "above_kwh": null,
+            "up_to_kwh": null,
+            "season_from": null,
+            "season_to": null,
+            "rate": 11.52
+          },
+          {
+            "meter": "three_zone",
+            "zone": "half_peak",
+            "hours": "",
+            "tier": null,
+            "above_kwh": null,
+            "up_to_kwh": null,
+            "season_from": null,
+            "season_to": null,
+            "rate": 8.28
+          },
+          {
+            "meter": "three_zone",
+            "zone": "night",
+            "hours": "23:00 - 07:00",
+            "tier": null,
+            "above_kwh": null,
+            "up_to_kwh": null,
+            "season_from": null,
+            "season_to": null,
+            "rate": 4.51
+          }
+        ]
       }
     ]
   },
   "electricity_cities": {
     "source_url": "",
-    "update_date": "2026-11-25",
+    "update_date": "2026-12-02",
     "cities": [
       {
         "city_code": "novosibirsk",
@@ -2266,7 +2342,7 @@
                 "hours": "",
                 "tier": 1,
                 "above_kwh": null,
-                "up_to_kwh": 1200,
+                "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
                 "rate": 3.77
@@ -2276,8 +2352,8 @@
                 "zone": "all",
                 "hours": "",
                 "tier": 2,
-                "above_kwh": 1200,
-                "up_to_kwh": 6000,
+                "above_kwh": null,
+                "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
                 "rate": 6.21
@@ -2287,7 +2363,7 @@
                 "zone": "all",
                 "hours": "",
                 "tier": 3,
-                "above_kwh": 6000,
+                "above_kwh": null,
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
@@ -2299,7 +2375,7 @@
                 "hours": "",
                 "tier": 1,
                 "above_kwh": null,
-                "up_to_kwh": 1200,
+                "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
                 "rate": 4.33
@@ -2309,8 +2385,8 @@
                 "zone": "day",
                 "hours": "",
                 "tier": 2,
-                "above_kwh": 1200,
-                "up_to_kwh": 6000,
+                "above_kwh": null,
+                "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
                 "rate": 7.14
@@ -2320,7 +2396,7 @@
                 "zone": "day",
                 "hours": "",
                 "tier": 3,
-                "above_kwh": 6000,
+                "above_kwh": null,
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
@@ -2332,7 +2408,7 @@
                 "hours": "",
                 "tier": 1,
                 "above_kwh": null,
-                "up_to_kwh": 1200,
+                "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
                 "rate": 2.26
@@ -2342,8 +2418,8 @@
                 "zone": "night",
                 "hours": "",
                 "tier": 2,
-                "above_kwh": 1200,
-                "up_to_kwh": 6000,
+                "above_kwh": null,
+                "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
                 "rate": 3.72
@@ -2353,7 +2429,7 @@
                 "zone": "night",
                 "hours": "",
                 "tier": 3,
-                "above_kwh": 6000,
+                "above_kwh": null,
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
@@ -2365,7 +2441,7 @@
                 "hours": "",
                 "tier": 1,
                 "above_kwh": null,
-                "up_to_kwh": 1200,
+                "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
                 "rate": 4.89
@@ -2375,8 +2451,8 @@
                 "zone": "peak",
                 "hours": "",
                 "tier": 2,
-                "above_kwh": 1200,
-                "up_to_kwh": 6000,
+                "above_kwh": null,
+                "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
                 "rate": 8.07
@@ -2386,7 +2462,7 @@
                 "zone": "peak",
                 "hours": "",
                 "tier": 3,
-                "above_kwh": 6000,
+                "above_kwh": null,
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
@@ -2398,7 +2474,7 @@
                 "hours": "",
                 "tier": 1,
                 "above_kwh": null,
-                "up_to_kwh": 1200,
+                "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
                 "rate": 3.77
@@ -2408,8 +2484,8 @@
                 "zone": "half_peak",
                 "hours": "",
                 "tier": 2,
-                "above_kwh": 1200,
-                "up_to_kwh": 6000,
+                "above_kwh": null,
+                "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
                 "rate": 6.21
@@ -2419,7 +2495,7 @@
                 "zone": "half_peak",
                 "hours": "",
                 "tier": 3,
-                "above_kwh": 6000,
+                "above_kwh": null,
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
@@ -2431,7 +2507,7 @@
                 "hours": "",
                 "tier": 1,
                 "above_kwh": null,
-                "up_to_kwh": 1200,
+                "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
                 "rate": 2.26
@@ -2441,8 +2517,8 @@
                 "zone": "night",
                 "hours": "",
                 "tier": 2,
-                "above_kwh": 1200,
-                "up_to_kwh": 6000,
+                "above_kwh": null,
+                "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
                 "rate": 3.72
@@ -2452,7 +2528,7 @@
                 "zone": "night",
                 "hours": "",
                 "tier": 3,
-                "above_kwh": 6000,
+                "above_kwh": null,
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
@@ -3000,7 +3076,7 @@
   },
   "water": {
     "source_url": "",
-    "update_date": "2026-11-25",
+    "update_date": "2026-12-02",
     "cities": [
       {
         "city_code": "novosibirsk",
@@ -3083,7 +3159,7 @@
   },
   "hot_water": {
     "source_url": "",
-    "update_date": "2026-11-27",
+    "update_date": "2026-12-02",
     "cities": [
       {
         "city_code": "yekaterinburg_tplus",
@@ -3106,6 +3182,80 @@
         "component_water": 59.41,
         "component_energy": 3055.26,
         "heat_norm": 0.05131,
+        "heat_norms": [
+          {
+            "system": "open",
+            "insulated_risers": true,
+            "towel_rails": true,
+            "value": 0.05885
+          },
+          {
+            "system": "open",
+            "insulated_risers": true,
+            "towel_rails": false,
+            "value": 0.05563
+          },
+          {
+            "system": "open",
+            "insulated_risers": false,
+            "towel_rails": true,
+            "value": 0.06506
+          },
+          {
+            "system": "open",
+            "insulated_risers": false,
+            "towel_rails": false,
+            "value": 0.05876
+          },
+          {
+            "system": "closed",
+            "insulated_risers": true,
+            "towel_rails": true,
+            "value": 0.05131
+          },
+          {
+            "system": "closed",
+            "insulated_risers": true,
+            "towel_rails": false,
+            "value": 0.04912
+          },
+          {
+            "system": "closed",
+            "insulated_risers": false,
+            "towel_rails": true,
+            "value": 0.05349
+          },
+          {
+            "system": "closed",
+            "insulated_risers": false,
+            "towel_rails": false,
+            "value": 0.05138
+          },
+          {
+            "system": "decentralized",
+            "insulated_risers": true,
+            "towel_rails": true,
+            "value": 0.06047
+          },
+          {
+            "system": "decentralized",
+            "insulated_risers": true,
+            "towel_rails": false,
+            "value": 0.05543
+          },
+          {
+            "system": "decentralized",
+            "insulated_risers": false,
+            "towel_rails": true,
+            "value": 0.06551
+          },
+          {
+            "system": "decentralized",
+            "insulated_risers": false,
+            "towel_rails": false,
+            "value": 0.06047
+          }
+        ],
         "effective_date": "2026-10-01",
         "decree_info": "Постановление РЭК Свердловской области от 14.12.2021 N 223-ПК \"Об установлении тарифов на горячую воду в закрытых системах горячего водоснабжения, поставляемую организациями Свердловской области, с использованием метода индексации на основе долгосрочных параметров регулирования тарифов на 2022 - 2026 годы\""
       },
@@ -3146,7 +3296,7 @@
   },
   "heating": {
     "source_url": "",
-    "update_date": "2026-11-26",
+    "update_date": "2026-12-02",
     "cities": [
       {
         "city_code": "novosibirsk",
@@ -3262,7 +3412,7 @@
   },
   "gas": {
     "source_url": "https://www.astrg.ru/",
-    "update_date": "2026-11-25",
+    "update_date": "2026-12-02",
     "cities": [
       {
         "city_code": "astrakhan",
@@ -3330,7 +3480,7 @@
   },
   "grid_export": {
     "source_url": "",
-    "update_date": "2026-11-25",
+    "update_date": "2026-12-02",
     "scheme": "",
     "unit": "kWh",
     "decree_info": "",

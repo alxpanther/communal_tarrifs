@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated_at": "2026-11-25T20:39:23.066258",
+  "last_updated_at": "2026-12-02T08:46:21.349793",
   "country": "TJ",
   "country_names": {
     "ru": "Таджикистан",
@@ -12,7 +12,7 @@
     "base_rate": 0.4137,
     "unit": "kWh",
     "effective_date": "2026-02-01",
-    "update_date": "2026-11-25",
+    "update_date": "2026-12-02",
     "decree_info": "От 29 декабря 2025 года, № 709",
     "zones": {
       "two_zone": {
@@ -98,7 +98,7 @@
   },
   "grid_export": {
     "source_url": "",
-    "update_date": "2026-11-25",
+    "update_date": "2026-12-02",
     "scheme": "",
     "unit": "kWh",
     "decree_info": "",

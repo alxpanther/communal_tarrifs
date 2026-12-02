@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated_at": "2026-11-25T20:25:07.600242",
+  "last_updated_at": "2026-12-02T08:31:31.151270",
   "country": "MD",
   "country_names": {
     "ru": "Молдова",
@@ -9,23 +9,23 @@
   "currency": "MDL",
   "electricity": {
     "source_url": "https://anre.md/energie-electrica-3-290",
-    "base_rate": 3.56,
+    "base_rate": 4.58,
     "unit": "kWh",
-    "effective_date": "2026-03-31",
-    "update_date": "2026-11-25",
-    "decree_info": "Hot. ANRE nr. 222 din 31.03.2026",
+    "effective_date": "2026-11-25",
+    "update_date": "2026-12-02",
+    "decree_info": "Hot. ANRE nr. 738 din 25.11.2026",
     "zones": {
       "two_zone": {
         "description": "Двухзонный тариф (День/Ночь)",
         "day": {
           "hours": "07:00 - 23:00",
-          "coefficient": 1.0534,
-          "rate": 3.75
+          "coefficient": 1.0415,
+          "rate": 4.77
         },
         "night": {
           "hours": "23:00 - 07:00",
-          "coefficient": 0.8258,
-          "rate": 2.94
+          "coefficient": 0.8646,
+          "rate": 3.96
         }
       },
       "three_zone": {
@@ -33,17 +33,17 @@
         "peak": {
           "hours": "",
           "coefficient": 1.0,
-          "rate": 3.56
+          "rate": 4.58
         },
         "half_peak": {
           "hours": "",
           "coefficient": 1.0,
-          "rate": 3.56
+          "rate": 4.58
         },
         "night": {
           "hours": "",
           "coefficient": 1.0,
-          "rate": 3.56
+          "rate": 4.58
         }
       }
     },
@@ -65,7 +65,7 @@
             "up_to_kwh": null,
             "season_from": null,
             "season_to": null,
-            "rate": 3.56
+            "rate": 4.58
           },
           {
             "meter": "two_zone",
@@ -76,7 +76,7 @@
             "up_to_kwh": null,
             "season_from": null,
             "season_to": null,
-            "rate": 3.75
+            "rate": 4.77
           },
           {
             "meter": "two_zone",
@@ -87,7 +87,7 @@
             "up_to_kwh": null,
             "season_from": null,
             "season_to": null,
-            "rate": 2.94
+            "rate": 3.96
           }
         ]
       }
@@ -95,28 +95,28 @@
   },
   "electricity_cities": {
     "source_url": "https://anre.md/energie-electrica-3-290",
-    "update_date": "2026-11-25",
+    "update_date": "2026-12-02",
     "cities": [
       {
         "city_code": "balti",
         "city_name": "Бельцы",
         "supplier": "S.A. \"Furnizarea Energiei Electrice Nord\"",
         "unit": "kWh",
-        "base_rate": 3.95,
-        "effective_date": "2026-03-31",
-        "decree_info": "Hot. ANRE nr. 224 din 31.03.2026",
+        "base_rate": 4.99,
+        "effective_date": "2026-11-25",
+        "decree_info": "Hot. ANRE nr. 737 din 25.11.2026",
         "zones": {
           "two_zone": {
             "description": "Двухзонный тариф (День/Ночь)",
             "day": {
               "hours": "07:00 - 23:00",
-              "coefficient": 1.0405,
-              "rate": 4.11
+              "coefficient": 1.0321,
+              "rate": 5.15
             },
             "night": {
               "hours": "23:00 - 07:00",
-              "coefficient": 0.8684,
-              "rate": 3.43
+              "coefficient": 0.8958,
+              "rate": 4.47
             }
           },
           "three_zone": {
@@ -124,17 +124,17 @@
             "peak": {
               "hours": "",
               "coefficient": 1.0,
-              "rate": 3.95
+              "rate": 4.99
             },
             "half_peak": {
               "hours": "",
               "coefficient": 1.0,
-              "rate": 3.95
+              "rate": 4.99
             },
             "night": {
               "hours": "",
               "coefficient": 1.0,
-              "rate": 3.95
+              "rate": 4.99
             }
           }
         },
@@ -156,7 +156,7 @@
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 3.95
+                "rate": 4.99
               },
               {
                 "meter": "two_zone",
@@ -167,7 +167,7 @@
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 4.11
+                "rate": 5.15
               },
               {
                 "meter": "two_zone",
@@ -178,7 +178,7 @@
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 3.43
+                "rate": 4.47
               }
             ]
           }
@@ -188,7 +188,7 @@
   },
   "water": {
     "source_url": "",
-    "update_date": "2026-11-25",
+    "update_date": "2026-12-02",
     "cities": [
       {
         "city_code": "chisinau",
@@ -232,7 +232,7 @@
   },
   "heating": {
     "source_url": "https://anre.md/energie-termica-3-247",
-    "update_date": "2026-11-25",
+    "update_date": "2026-12-02",
     "cities": [
       {
         "city_code": "chisinau",
@@ -240,10 +240,10 @@
         "supplier": "SA \"Termoelectrica\"",
         "unit": "Gcal",
         "tariff_type": "one_rate",
-        "rate_gcal": 2020.0,
+        "rate_gcal": 3277.0,
         "rate_gcal_hour": 0.0,
-        "effective_date": "2026-02-13",
-        "decree_info": "HCA nr. 74 din 12.02.2026 (în vigoare din 13.02.2026)"
+        "effective_date": "2026-10-01",
+        "decree_info": "HCA nr. 579 din 28.09.2026 (în vigoare din 01.10.2026)"
       },
       {
         "city_code": "balti",
@@ -260,7 +260,7 @@
   },
   "gas": {
     "source_url": "https://anre.md/gaze-naturale-3-205",
-    "update_date": "2026-11-25",
+    "update_date": "2026-12-02",
     "cities": [
       {
         "city_code": "chisinau",
@@ -377,7 +377,7 @@
   },
   "grid_export": {
     "source_url": "",
-    "update_date": "2026-11-25",
+    "update_date": "2026-12-02",
     "scheme": "",
     "unit": "kWh",
     "decree_info": "",

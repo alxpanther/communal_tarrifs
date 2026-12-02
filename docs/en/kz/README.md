@@ -40,9 +40,12 @@ Astana-Teplotranzit's site leads to a 404, and Astanaenergosbyt last updated its
 standing. They come back under the same `city_code` if a source appears.
 
 Known gaps, each reported on every run:
-- **Almaty water** and **Shymkent heating**: the suppliers' own tariff pages still show only the
-  January–March 2026 period. The published figures are those official ones; the pipeline refreshes
-  them when the pages are updated.
+- **Shymkent heating**: the supplier's own tariff page still shows only the January–March 2026
+  period. The published figure is that official one; the pipeline refreshes it when the page is
+  updated.
+- **Almaty water** was updated in December 2026: the page prints 297.52 from 1 October, 2.4 times the
+  published January figure. Water carries its own `max_change_ratio` of 1.5 for that reason; lower it
+  once the new tariff is published.
 
 ---
 

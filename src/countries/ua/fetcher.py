@@ -1048,6 +1048,7 @@ GAS_CONTRACT_NAMES = {"monthly": "месячный тариф", "annual": "го�
 # them is reported and keeps its previous records; nothing else about the page is relied on.
 GAS_PRICES_CAPTION = "Роздрібні ціни на природний газ"
 GAS_DELIVERY_CAPTION = "Вартість доставки газу операторами"
+GAS_PRICES_END = ("Див. Попередні", "Калькулятор")
 GAS_NORMS_CAPTION = "у разі відсутності газових лічильників"
 GAS_CITIES_CAPTION = "Ціни на газ по містах"
 
@@ -1082,7 +1083,7 @@ def gas_supplier_rows(page_html: str) -> list:
     """{supplier, monthly, annual} per row of the retail price table. A supplier offers either
     contract or both. Which column is which is read from the header, and a supplier row keeps its
     empty cell where the contract is not offered."""
-    section = gas_section(page_rows(page_html), GAS_PRICES_CAPTION, (GAS_DELIVERY_CAPTION,))
+    section = gas_section(page_rows(page_html), GAS_PRICES_CAPTION, GAS_PRICES_END)
     header = next((row_text(c) for c in section if "Місячн" in row_text(c) and "Річн" in row_text(c)), "")
     if not header:
         return []
@@ -1097,11 +1098,20 @@ def gas_supplier_rows(page_html: str) -> list:
         rows.append({"supplier": cells[0], **{k: parse_rate(v) for k, v in zip(order, prices)}})
     return rows
 
-def gas_distributor_rows(page_html: str) -> list:
-    """{distributor, rate} per network operator of the city."""
-    section = gas_section(page_rows(page_html), GAS_DELIVERY_CAPTION, ("Зазначені ціни", "Калькулятор"))
-    return [{"distributor": cells[0], "rate": parse_rate(number_cells(cells)[0])}
-            for cells in section[1:] if is_label(cells[0]) and len(number_cells(cells)) == 1]
+def gas_operator_rates(page_html: str) -> dict:
+    """Delivery tariff per network operator, by normalized operator name, from minfin's page of
+    operators. A city page used to carry its own delivery table; since December 2026 it only says
+    the tariff is unchanged, and the operators are listed together, by region."""
+    section = gas_section(page_rows(page_html), GAS_DELIVERY_CAPTION, ("Див. також", "Калькулятор"))
+    return {normalize_name(cells[0]): parse_rate(number_cells(cells)[0])
+            for cells in section[1:] if is_label(cells[0]) and len(number_cells(cells)) == 1}
+
+def gas_operators_of_city(name: str, operator_rates: dict) -> list:
+    """{distributor, rate} per network operator the registry assigns to the city. The registry
+    is the only link between an operator and its city now that the city page names none."""
+    return [{"distributor": operator, "rate": operator_rates[normalize_name(operator)]}
+            for operator, entry in load_registry(GAS_SECTION).items()
+            if entry["city_name"] == name and normalize_name(operator) in operator_rates]
 
 def gas_norms(page_html: str) -> tuple:
     """(norms, decree) from the first table of charges without a meter. The norms are set
@@ -1148,11 +1158,12 @@ def gas_plans(rows: list, limits: dict, label: str, reasons: list) -> list:
             plans.append(plan)
     return plans
 
-def gas_cities_of_page(name: str, page_html: str, source: dict, limits: dict) -> tuple:
+def gas_cities_of_page(name: str, page_html: str, source: dict, limits: dict,
+                       operator_rates: dict) -> tuple:
     """Every city record one city page yields — one per network operator — or the reasons it
     yields none. City identity is filled in later from the registry."""
     effective = gas_page_date(page_html)
-    rows, distributors = gas_supplier_rows(page_html), gas_distributor_rows(page_html)
+    rows, distributors = gas_supplier_rows(page_html), gas_operators_of_city(name, operator_rates)
     if not effective or not rows or not distributors:
         return [], [f"{name}: на странице нет {'даты' if not effective else 'цен поставщиков' if not rows else 'оператора ГРМ'}"]
 
@@ -1178,10 +1189,11 @@ def gas_cities_of_page(name: str, page_html: str, source: dict, limits: dict) ->
     return cities, []
 
 def extract_gas_block(base_data: dict, config: dict, timeout: int, notifier: TelegramNotifier) -> dict:
-    """Builds the gas block from minfin's city pages; no model is involved.
+    """Builds the gas block from minfin's city pages and its page of network operators; no model
+    is involved.
 
-    A city whose page cannot be read keeps its previous record. A city whose page lists no
-    network operator is not published: delivery is part of what a household pays, and a price
+    A city whose page cannot be read keeps its previous record. A city with no network operator
+    in the registry, or none on the operators' page, is not published: delivery is part of what a household pays, and a price
     without it would understate the bill.
     """
     source = config["reference_sources"].get("gas") or {}
@@ -1193,6 +1205,11 @@ def extract_gas_block(base_data: dict, config: dict, timeout: int, notifier: Tel
     links = gas_city_links(index_html, source["url"]) if index_html else []
     if not links:
         reject_block("Газ", [f"на странице {source['url']} не найден список городов"], notifier)
+        return block
+    operators_html = fetch_html(source["operators_url"], timeout=timeout)
+    operator_rates = gas_operator_rates(operators_html) if operators_html else {}
+    if not operator_rates:
+        reject_block("Газ", [f"на странице {source['operators_url']} не найдены тарифы операторов ГРМ"], notifier)
         return block
 
     limits = config.get("validation", {}) or {}
@@ -1207,7 +1224,7 @@ def extract_gas_block(base_data: dict, config: dict, timeout: int, notifier: Tel
             failures.append(f"{name}: страница не открылась ({url})")
             kept.extend(c for c in previous.values() if c.get("city_name") == name)
             continue
-        cities, reasons = gas_cities_of_page(name, page_html, source, limits)
+        cities, reasons = gas_cities_of_page(name, page_html, source, limits, operator_rates)
         failures.extend(reasons)
         fresh.extend(cities)
 

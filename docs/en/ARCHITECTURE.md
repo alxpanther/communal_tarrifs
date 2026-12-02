@@ -153,16 +153,22 @@ blocks run without any model call — apart from one call per heating city with 
 
 `extract_gas_block()`, with no model call at all. `reference_sources.gas.url` is minfin's gas page;
 its list "Ціни на газ по містах України" links one page per city (`gas_city_links()`), and each city
-page carries three tables, each found in `page_rows()` by its caption (`GAS_PRICES_CAPTION`,
-`GAS_DELIVERY_CAPTION`, `GAS_NORMS_CAPTION`) rather than by its markup:
+page carries two tables, each found in `page_rows()` by its caption (`GAS_PRICES_CAPTION`,
+`GAS_NORMS_CAPTION`) rather than by its markup:
 
 * retail prices per supplier, a monthly and an annual column (`gas_supplier_rows()`) — which is
   which is read from the header, and every non-empty cell becomes a plan, `<supplier>_annual` or
   `<supplier>_monthly`;
-* the delivery tariff of the city's network operator (`gas_distributor_rows()`) — one city record
-  per operator, so Ternopil, with two, is published twice;
 * the national consumption norms without a meter, Cabinet Resolution No. 143
   (`gas_norms()`), mapped to the published usage codes by `GAS_NORM_USAGES`.
+
+The delivery tariff of the network operator is no longer on a city page — since December 2026 it
+only says the tariff is unchanged under martial law. `reference_sources.gas.operators_url` is
+minfin's page of all operators, one row per operator under its region
+(`gas_operator_rates()`, caption `GAS_DELIVERY_CAPTION`), and the city of an operator is the one the
+registry (section `gas_suppliers`) assigns it (`gas_operators_of_city()`): one city record per
+operator, so Ternopil, with two, is published twice. An operator absent from the registry cannot be
+placed in a city, so it is not published.
 
 The table caption "з 1.09.2026" is the date (`gas_page_date()`); an unchanged price keeps the date
 and caption it was first published with, because minfin restamps the page every month.
@@ -170,8 +176,8 @@ and caption it was first published with, because minfin restamps the page every 
 registry key is the network operator (section `gas_suppliers`): Naftogaz sells gas in every city,
 the operator is what tells the cities apart.
 
-A city page that does not open keeps its previous records. A page with no operator (occupied towns,
-where minfin prints a supplier and nothing else) yields no record: a price without delivery would
+A city page that does not open keeps its previous records. A city with no operator on the operators' page
+(occupied towns, where minfin prints a supplier and nothing else) yields no record: a price without delivery would
 understate the bill. A page whose captions minfin has reworded yields nothing and is reported, so
 the words in those constants are the one thing to update. `reference_sources.gas.retired_pages` lists
 the city pages, by their name in minfin's list, that are not opened at all — occupied towns, whose

@@ -34,6 +34,7 @@
     },
     "gas": {
       "url": "https://index.minfin.com.ua/ua/tariff/gas/",
+      "operators_url": "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
       "default_supplier": "ТОВ ГК \"Нафтогаз України\"",
       "retired_pages": [
         "Луганськ",

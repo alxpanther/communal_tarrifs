@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-02T08:52:27.997353",
+  "generated_at": "2026-12-02T09:11:10.815153",
   "countries": [
     {
       "country": "UA",
@@ -9,7 +9,7 @@
         "uk": "Україна"
       },
       "currency": "UAH",
-      "last_updated_at": "2026-12-02T08:27:00.357242",
+      "last_updated_at": "2026-12-02T09:09:11.167984",
       "path": "tariffs_ua.json",
       "enabled": true,
       "min_app_version": ""
@@ -69,7 +69,7 @@
         "uk": "Казахстан"
       },
       "currency": "KZT",
-      "last_updated_at": "2026-12-02T08:35:29.989922",
+      "last_updated_at": "2026-12-02T09:11:10.813030",
       "path": "tariffs_kz.json",
       "enabled": true,
       "min_app_version": ""

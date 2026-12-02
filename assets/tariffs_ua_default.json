@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated_at": "2026-12-02T08:27:00.357242",
+  "last_updated_at": "2026-12-02T09:09:11.167984",
   "country": "UA",
   "country_names": {
     "ru": "Украина",
@@ -1137,7 +1137,7 @@
   },
   "gas": {
     "source_url": "https://index.minfin.com.ua/ua/tariff/gas/",
-    "update_date": "2026-11-25",
+    "update_date": "2026-12-02",
     "cities": [
       {
         "city_code": "vinnytsia",
@@ -1760,7 +1760,7 @@
                 "tier_period": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 25.99
+                "rate": 28.49
               }
             ]
           }
@@ -2300,7 +2300,7 @@
                 "tier_period": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 27.5
+                "rate": 29.0
               }
             ]
           }

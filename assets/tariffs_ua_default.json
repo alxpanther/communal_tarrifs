@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated_at": "2026-12-25T17:28:22.744032",
+  "last_updated_at": "2026-12-25T19:09:36.286460",
   "country": "UA",
   "country_names": {
     "ru": "Украина",
@@ -1171,28 +1171,6 @@
                 "rate": 7.96
               }
             ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Вінницька філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 2.112
-              }
-            ]
           }
         ],
         "norms": [
@@ -1253,28 +1231,6 @@
                 "season_from": null,
                 "season_to": null,
                 "rate": 7.96
-              }
-            ]
-          },
-          {
-            "plan_code": "hadiachhaz_monthly",
-            "name": "Гадячгаз, месячный тариф",
-            "is_default": false,
-            "supplier": "ПАТ \"Гадячгаз\"",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 2.388
               }
             ]
           }
@@ -1383,28 +1339,6 @@
                 "rate": 8.46
               }
             ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Дніпровська філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 1.08
-              }
-            ]
           }
         ],
         "norms": [
@@ -1467,28 +1401,6 @@
                 "rate": 7.96
               }
             ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Житомирська філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 2.04
-              }
-            ]
           }
         ],
         "norms": [
@@ -1549,28 +1461,6 @@
                 "season_from": null,
                 "season_to": null,
                 "rate": 7.96
-              }
-            ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Запорізька філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 1.104
               }
             ]
           }
@@ -1655,28 +1545,6 @@
                 "season_from": null,
                 "season_to": null,
                 "rate": 7.98
-              }
-            ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Івано-Франківська філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 2.232
               }
             ]
           }
@@ -1895,28 +1763,6 @@
                 "rate": 28.49
               }
             ]
-          },
-          {
-            "plan_code": "kyivhaz_monthly",
-            "name": "Київгаз, месячный тариф",
-            "is_default": false,
-            "supplier": "ПАТ \"Київгаз\"",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 0.384
-              }
-            ]
           }
         ],
         "norms": [
@@ -1977,28 +1823,6 @@
                 "season_from": null,
                 "season_to": null,
                 "rate": 7.96
-              }
-            ]
-          },
-          {
-            "plan_code": "donetskoblhaz_monthly",
-            "name": "Донецькоблгаз, месячный тариф",
-            "is_default": false,
-            "supplier": "ПАТ \"Донецькоблгаз\"",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 1.416
               }
             ]
           }
@@ -2063,28 +1887,6 @@
                 "rate": 7.96
               }
             ]
-          },
-          {
-            "plan_code": "kremenetske_uprh_monthly",
-            "name": "Кременецьке УПРГ, месячный тариф",
-            "is_default": false,
-            "supplier": "Кременецьке УПРГ",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 1.632
-              }
-            ]
           }
         ],
         "norms": [
@@ -2145,28 +1947,6 @@
                 "season_from": null,
                 "season_to": null,
                 "rate": 7.96
-              }
-            ]
-          },
-          {
-            "plan_code": "kremenchukhaz_monthly",
-            "name": "Кременчукгаз, месячный тариф",
-            "is_default": false,
-            "supplier": "ПАТ \"Кременчукгаз\"",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 0.552
               }
             ]
           }
@@ -2231,28 +2011,6 @@
                 "rate": 7.96
               }
             ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Криворізька філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 0.636
-              }
-            ]
           }
         ],
         "norms": [
@@ -2313,28 +2071,6 @@
                 "season_from": null,
                 "season_to": null,
                 "rate": 7.96
-              }
-            ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Кропивницька філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 1.788
               }
             ]
           }
@@ -2399,28 +2135,6 @@
                 "rate": 7.96
               }
             ]
-          },
-          {
-            "plan_code": "lubnyhaz_monthly",
-            "name": "Лубнигаз, месячный тариф",
-            "is_default": false,
-            "supplier": "ПАТ \"Лубнигаз\"",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 2.388
-              }
-            ]
           }
         ],
         "norms": [
@@ -2481,28 +2195,6 @@
                 "season_from": null,
                 "season_to": null,
                 "rate": 7.96
-              }
-            ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Волинська філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 1.884
               }
             ]
           }
@@ -2611,28 +2303,6 @@
                 "rate": 29.0
               }
             ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Львівська філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 2.028
-              }
-            ]
           }
         ],
         "norms": [
@@ -2693,28 +2363,6 @@
                 "season_from": null,
                 "season_to": null,
                 "rate": 7.96
-              }
-            ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Миколаївська філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 2.388
               }
             ]
           }
@@ -2779,28 +2427,6 @@
                 "rate": 7.96
               }
             ]
-          },
-          {
-            "plan_code": "odesahaz_monthly",
-            "name": "Одесагаз, месячный тариф",
-            "is_default": false,
-            "supplier": "ПАТ \"Одесагаз\"",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 1.308
-              }
-            ]
           }
         ],
         "norms": [
@@ -2861,28 +2487,6 @@
                 "season_from": null,
                 "season_to": null,
                 "rate": 7.96
-              }
-            ]
-          },
-          {
-            "plan_code": "poltavahaz_monthly",
-            "name": "Полтавагаз, месячный тариф",
-            "is_default": false,
-            "supplier": "ПАТ \"Полтавагаз\"",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 2.112
               }
             ]
           }
@@ -2947,28 +2551,6 @@
                 "rate": 7.96
               }
             ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Рівненська філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 1.848
-              }
-            ]
           }
         ],
         "norms": [
@@ -3029,28 +2611,6 @@
                 "season_from": null,
                 "season_to": null,
                 "rate": 7.96
-              }
-            ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Сумська філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 1.608
               }
             ]
           }
@@ -3115,50 +2675,6 @@
                 "rate": 7.96
               }
             ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Тернопільська філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 2.1
-              }
-            ]
-          },
-          {
-            "plan_code": "ternopilmiskhaz_monthly",
-            "name": "Тернопільміськгаз, месячный тариф",
-            "is_default": false,
-            "supplier": "ПАТ \"Тернопільміськгаз\"",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 0.96
-              }
-            ]
           }
         ],
         "norms": [
@@ -3219,50 +2735,6 @@
                 "season_from": null,
                 "season_to": null,
                 "rate": 7.96
-              }
-            ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Тернопільська філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 2.1
-              }
-            ]
-          },
-          {
-            "plan_code": "ternopilmiskhaz_monthly",
-            "name": "Тернопільміськгаз, месячный тариф",
-            "is_default": false,
-            "supplier": "ПАТ \"Тернопільміськгаз\"",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 0.96
               }
             ]
           }
@@ -3327,28 +2799,6 @@
                 "rate": 7.96
               }
             ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Закарпатська філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 2.388
-              }
-            ]
           }
         ],
         "norms": [
@@ -3409,28 +2859,6 @@
                 "season_from": null,
                 "season_to": null,
                 "rate": 7.96
-              }
-            ]
-          },
-          {
-            "plan_code": "umanhaz_monthly",
-            "name": "Уманьгаз, месячный тариф",
-            "is_default": false,
-            "supplier": "ПАТ \"Уманьгаз\"",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 2.34
               }
             ]
           }
@@ -3495,28 +2923,6 @@
                 "rate": 7.96
               }
             ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Харківська міська філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 0.516
-              }
-            ]
           }
         ],
         "norms": [
@@ -3577,28 +2983,6 @@
                 "season_from": null,
                 "season_to": null,
                 "rate": 7.96
-              }
-            ]
-          },
-          {
-            "plan_code": "khersonhaz_monthly",
-            "name": "Херсонгаз, месячный тариф",
-            "is_default": false,
-            "supplier": "ПАТ \"Херсонгаз\"",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 1.944
               }
             ]
           }
@@ -3663,28 +3047,6 @@
                 "rate": 7.96
               }
             ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Хмельницька філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 1.848
-              }
-            ]
           }
         ],
         "norms": [
@@ -3745,28 +3107,6 @@
                 "season_from": null,
                 "season_to": null,
                 "rate": 7.96
-              }
-            ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Черкаська філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 0.684
               }
             ]
           }
@@ -3831,28 +3171,6 @@
                 "rate": 7.96
               }
             ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Чернівецька філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 2.388
-              }
-            ]
           }
         ],
         "norms": [
@@ -3915,28 +3233,6 @@
                 "rate": 7.96
               }
             ]
-          },
-          {
-            "plan_code": "hazmerezhi_monthly",
-            "name": "Газмережі, месячный тариф",
-            "is_default": false,
-            "supplier": "\"Газмережі\", Чернігівська філія",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 2.052
-              }
-            ]
           }
         ],
         "norms": [
@@ -3997,28 +3293,6 @@
                 "season_from": null,
                 "season_to": null,
                 "rate": 7.96
-              }
-            ]
-          },
-          {
-            "plan_code": "shepetivkahaz_monthly",
-            "name": "Шепетівкагаз, месячный тариф",
-            "is_default": false,
-            "supplier": "ПАТ \"Шепетівкагаз\"",
-            "contract": "monthly",
-            "usage": null,
-            "metered": null,
-            "tier_basis": null,
-            "monthly_charge": null,
-            "rates": [
-              {
-                "tier": null,
-                "above_m3": null,
-                "up_to_m3": null,
-                "tier_period": null,
-                "season_from": null,
-                "season_to": null,
-                "rate": 1.284
               }
             ]
           }

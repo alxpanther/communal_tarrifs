@@ -1048,7 +1048,9 @@ GAS_CONTRACT_NAMES = {"monthly": "месячный тариф", "annual": "го�
 # them is reported and keeps its previous records; nothing else about the page is relied on.
 GAS_PRICES_CAPTION = "Роздрібні ціни на природний газ"
 GAS_DELIVERY_CAPTION = "Вартість доставки газу операторами"
-GAS_PRICES_END = ("Див. Попередні", "Калькулятор")
+# The delivery table, where a city page carries one, ends the price table: its operators are not
+# suppliers, and a delivery tariff read as a price sells gas for kopecks.
+GAS_PRICES_END = (GAS_DELIVERY_CAPTION, "Див. Попередні", "Калькулятор")
 GAS_NORMS_CAPTION = "у разі відсутності газових лічильників"
 GAS_CITIES_CAPTION = "Ціни на газ по містах"
 

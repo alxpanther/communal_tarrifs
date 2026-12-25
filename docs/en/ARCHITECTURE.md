@@ -162,8 +162,10 @@ page carries two tables, each found in `page_rows()` by its caption (`GAS_PRICES
 * the national consumption norms without a meter, Cabinet Resolution No. 143
   (`gas_norms()`), mapped to the published usage codes by `GAS_NORM_USAGES`.
 
-The delivery tariff of the network operator is no longer on a city page — since December 2026 it
-only says the tariff is unchanged under martial law. `reference_sources.gas.operators_url` is
+The delivery tariff of the network operator is not taken from a city page: minfin removes its table
+there and brings it back (both happened in December 2026). Where the table is present it ends the
+price table (`GAS_PRICES_END`), or an operator would be read as a supplier selling gas for kopecks.
+`reference_sources.gas.operators_url` is
 minfin's page of all operators, one row per operator under its region
 (`gas_operator_rates()`, caption `GAS_DELIVERY_CAPTION`), and the city of an operator is the one the
 registry (section `gas_suppliers`) assigns it (`gas_operators_of_city()`): one city record per

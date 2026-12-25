@@ -22,7 +22,8 @@ from common.electricity import SUBUNITS_PER_UNIT, TIER_BASES
 from common.fetching import fetch_all
 from common.llm.base import SOURCE_LLM_OPTIONS
 from common.overrides import resolve_periods
-from common.validation import DATE_FORMAT, Rejected, as_date, as_number, clean_decree
+from common.validation import (DATE_FORMAT, Rejected, as_date, as_number, clean_decree,
+                               no_current_period)
 
 logger = logging.getLogger(__name__)
 
@@ -339,6 +340,9 @@ def read_city(source: dict, identity: dict, supplier: str, currency: str, previo
         return None, [f"{label}: два периода начинаются в один день"], extracted
 
     today = date.today()
+    missing = no_current_period(periods, label, today)
+    if missing:
+        return None, [missing], extracted
     resolved, stale = resolve_periods({"periods": periods}, today, label)
     if stale:
         logger.warning(stale)

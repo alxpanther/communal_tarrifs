@@ -726,7 +726,9 @@ record is worse than a stale one: it looks current.
   October numbers: the page has no such date. Every other check passed it — no published period
   to compare with, a plausible 10% rise, a start already in the past;
 * a source with only future periods. It has no tariff in force today, and publishing its first
-  period now would show an October tariff in September; the city keeps its value until then;
+  period now would show an October tariff in September; the city keeps its value until then. The same holds for
+  electricity and gas (`no_current_period()`): where next year's decree appears on the page before
+  the year begins, `read_documents` must be wide enough to include the current one too;
 * **an already published period that comes back with a different number**, beyond
   `same_period_tolerance`. A regulator does not reprice a period it has set, so a new number for
   the same dates means the model read another column — the tariff without VAT, another year,
@@ -771,7 +773,8 @@ the published record differs in anything but `update_date` (`_changes()`); the d
 unchanged tariff is kept as it was, so a model rewording it does not count. A miss is a normal outcome — a regulator's site is down, a decree has not been
 published yet — but it is never silent, and the file always keeps the previous value. A run that
 read nothing and missed nothing — `--block grid_export` in a country that does not collect it, which
-only writes the empty block — sends no message.
+only writes the empty block — sends no message. A report longer than
+Telegram accepts (4096 characters) goes out in several messages, cut between lines.
 
 ---
 

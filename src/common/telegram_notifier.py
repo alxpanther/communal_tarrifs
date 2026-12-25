@@ -5,6 +5,29 @@ import requests
 # No basicConfig here: a library module must not take over the entry point's logging setup.
 logger = logging.getLogger("TelegramNotifier")
 
+# The Bot API rejects a longer sendMessage outright, so a long report goes out in parts.
+MAX_MESSAGE_CHARS = 4096
+
+
+def split_message(text: str, limit: int = MAX_MESSAGE_CHARS) -> list:
+    """Cuts a message into parts no longer than `limit`, between lines.
+
+    Reports keep every HTML tag within one line, so a cut between lines never breaks markup.
+    """
+    parts, current = [], ""
+    for line in text.split("\n"):
+        while len(line) > limit:
+            parts.extend([current] if current else [])
+            parts.append(line[:limit])
+            current, line = "", line[limit:]
+        joined = f"{current}\n{line}" if current else line
+        if len(joined) > limit:
+            parts.append(current)
+            current = line
+        else:
+            current = joined
+    return [part for part in parts + [current] if part.strip()]
+
 class TelegramNotifier:
     def __init__(self, bot_token: str = None, chat_id: str = None):
         self.bot_token = bot_token or os.getenv("TELEGRAM_BOT_TOKEN")
@@ -21,6 +44,10 @@ class TelegramNotifier:
             print("--- TELEGRAM MESSAGE END ---\n")
             return False
 
+        # A list, not a generator: a part that fails must not hold back the rest.
+        return all([self._post(part, parse_mode) for part in split_message(text)])
+
+    def _post(self, text: str, parse_mode: str) -> bool:
         url = f"https://api.telegram.org/bot{self.bot_token}/sendMessage"
         payload = {
             "chat_id": self.chat_id,

@@ -23,7 +23,8 @@ from common import prompts
 from common.fetching import fetch_all
 from common.llm.base import SOURCE_LLM_OPTIONS
 from common.overrides import resolve_periods
-from common.validation import DATE_FORMAT, Rejected, as_date, as_number, clean_decree
+from common.validation import (DATE_FORMAT, Rejected, as_date, as_number, clean_decree,
+                               no_current_period)
 
 logger = logging.getLogger(__name__)
 
@@ -327,6 +328,9 @@ def _check_against_previous(base: float, effective: str, previous: dict, limits:
 
 def publish(record: dict, previous: dict, limits: dict, label: str, today: date) -> dict:
     """The fields published for the period in force today. Raises Rejected."""
+    missing = no_current_period(record["periods"], label, today)
+    if missing:
+        raise Rejected([missing])
     resolved, stale = resolve_periods(record, today, label)
     if stale:
         logger.warning(stale)

@@ -389,6 +389,19 @@ def _check_same_period(block: str, periods: list, previous: dict, limits: dict,
         return
 
 
+def no_current_period(periods: list, label: str, today) -> str:
+    """Why these periods cannot be published today, or an empty string.
+
+    A source that lists only future periods has no tariff in force today. Publishing its
+    first period now would put an October tariff in front of a user in September.
+    """
+    first = min(period["from"] for period in periods)
+    if as_date(first) <= today:
+        return ""
+    return (f"{label}: в источнике только будущие периоды, первый с {first} — "
+            f"действующего на сегодня тарифа нет")
+
+
 def validate_city(block: str, code: str, identity: dict, extracted: dict,
                   previous: dict, limits: dict) -> dict:
     """Checks one city's extraction. Returns a record with periods, or raises Rejected.
@@ -436,12 +449,9 @@ def validate_city(block: str, code: str, identity: dict, extracted: dict,
     if len(set(starts)) != len(starts):
         reasons.append(f"{label}: два периода начинаются в один день")
 
-    # A source that lists only future periods has no tariff in force today. Publishing its
-    # first period now would put an October tariff in front of a user in September.
-    today = datetime.now().date()
-    if not any(as_date(p["from"]) <= today for p in periods):
-        reasons.append(f"{label}: в источнике только будущие периоды, первый с {periods[0]['from']} — "
-                       f"действующего на сегодня тарифа нет")
+    missing = no_current_period(periods, label, datetime.now().date())
+    if missing:
+        reasons.append(missing)
 
     _check_against_previous(block, periods, previous or {}, limits, label, reasons)
     _check_same_period(block, periods, previous or {}, limits, label, reasons)

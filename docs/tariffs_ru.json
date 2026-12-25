@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated_at": "2026-12-25T19:57:21.014280",
+  "last_updated_at": "2026-12-25T20:00:38.355022",
   "country": "RU",
   "country_names": {
     "ru": "Россия",
@@ -1415,7 +1415,7 @@
         "city_name": "Краснодар",
         "supplier": "ПАО \"ТНС энерго Кубань\"",
         "unit": "kWh",
-        "base_rate": 5.83,
+        "base_rate": 8.31,
         "effective_date": "2026-10-01",
         "decree_info": "Приказ департамента государственного регулирования тарифов Краснодарского края от 17.12.2025 № 18/2025-э",
         "zones": {
@@ -1423,31 +1423,31 @@
             "description": "Двухзонный тариф (День/Ночь)",
             "day": {
               "hours": "",
-              "coefficient": 1.1218,
-              "rate": 6.54
+              "coefficient": 1.1227,
+              "rate": 9.33
             },
             "night": {
               "hours": "",
-              "coefficient": 0.6038,
-              "rate": 3.52
+              "coefficient": 0.6017,
+              "rate": 5.0
             }
           },
           "three_zone": {
             "description": "Трехзонный тариф (Пик/Полупик/Ночь)",
             "peak": {
               "hours": "",
-              "coefficient": 1.1235,
-              "rate": 6.55
+              "coefficient": 1.1239,
+              "rate": 9.34
             },
             "half_peak": {
               "hours": "",
               "coefficient": 1.0,
-              "rate": 5.83
+              "rate": 8.31
             },
             "night": {
               "hours": "",
-              "coefficient": 0.6038,
-              "rate": 3.52
+              "coefficient": 0.6017,
+              "rate": 5.0
             }
           }
         },
@@ -1469,7 +1469,7 @@
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 5.83
+                "rate": 8.31
               },
               {
                 "meter": "single",
@@ -1480,7 +1480,7 @@
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 8.2
+                "rate": 11.7
               },
               {
                 "meter": "single",
@@ -1502,7 +1502,7 @@
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 6.54
+                "rate": 9.33
               },
               {
                 "meter": "two_zone",
@@ -1513,7 +1513,7 @@
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 9.19
+                "rate": 13.13
               },
               {
                 "meter": "two_zone",
@@ -1535,7 +1535,7 @@
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 3.52
+                "rate": 5.0
               },
               {
                 "meter": "two_zone",
@@ -1546,7 +1546,7 @@
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 4.95
+                "rate": 7.04
               },
               {
                 "meter": "two_zone",
@@ -1568,7 +1568,7 @@
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 6.55
+                "rate": 9.34
               },
               {
                 "meter": "three_zone",
@@ -1579,7 +1579,7 @@
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 9.2
+                "rate": 13.14
               },
               {
                 "meter": "three_zone",
@@ -1601,7 +1601,7 @@
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 5.83
+                "rate": 8.31
               },
               {
                 "meter": "three_zone",
@@ -1612,7 +1612,7 @@
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 8.2
+                "rate": 11.7
               },
               {
                 "meter": "three_zone",
@@ -1634,7 +1634,7 @@
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 3.52
+                "rate": 5.0
               },
               {
                 "meter": "three_zone",
@@ -1645,7 +1645,7 @@
                 "up_to_kwh": null,
                 "season_from": null,
                 "season_to": null,
-                "rate": 4.95
+                "rate": 7.04
               },
               {
                 "meter": "three_zone",
